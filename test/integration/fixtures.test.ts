@@ -148,14 +148,7 @@ describe('analyze errors', () => {
     // Analysis is read-only: no stray files appear next to the fixtures.
     expect(existsSync(join(fixtures, 'laravel-inertia-react', 'pwned.txt'))).toBe(false);
     expect(readdirSync(join(fixtures, 'clean')).sort()).toEqual(
-      [
-        'app',
-        'artisan',
-        'expected-findings.json',
-        'i18n-drift.config.json',
-        'lang',
-        'resources',
-      ].sort(),
+      ['artisan', 'expected-findings.json', 'i18n-drift.config.json', 'lang', 'resources'].sort(),
     );
   });
 });
