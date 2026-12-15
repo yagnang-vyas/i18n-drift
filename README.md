@@ -243,7 +243,14 @@ i18n-drift/
 
 ## Installation
 
-i18n-drift is not published to npm yet (the name `i18n-drift` was free when checked on 2026-10-31). Install it from a clone; Node.js 22 or newer is required:
+Run it without installing, or add it to a project as a development dependency. Node.js 22 or newer is required:
+
+```bash
+npx i18n-drift check
+npm install --save-dev i18n-drift
+```
+
+To work on i18n-drift itself, build it from a clone:
 
 ```bash
 git clone https://github.com/yagnang-vyas/i18n-drift.git
@@ -254,7 +261,7 @@ npm link            # puts the i18n-drift command on your PATH
 i18n-drift --version
 ```
 
-Without `npm link`, run `node dist/cli.js` from the clone. After the first npm release, `npx i18n-drift check` and `npm install --save-dev i18n-drift` will work.
+Without `npm link`, run `node dist/cli.js` from the clone.
 
 ## Quick Start
 
@@ -626,11 +633,11 @@ flowchart LR
     A["Push / PR"] --> B["npm ci"]
     B --> C["npm run check on Node 22 and 24"]
     C --> D{"Tag v*?"}
-    D -->|"Yes (manual)"| E["npm publish"]
+    D -->|"Yes"| E["Publish to npm with provenance"]
     D -->|"No"| F["Done"]
 ```
 
-Only the CI workflow is automated. Publishing to npm is a manual step and has not been done; automated provenance publishing is not set up.
+Pushing a `v*` tag runs the publish workflow. It checks that the tag matches the version in `package.json`, runs `npm run check` on Node 22 and 24, and then publishes to npm from GitHub Actions with provenance.
 
 ## Roadmap
 
